@@ -62,13 +62,13 @@
             --sys-surface: #FFFFFF; 
             --sys-on-surface: #2D3142; 
             --sys-on-surface-sub: #6B7280; 
-            --sys-outline: rgba(0, 0, 0, 0.05); 
+            --sys-outline: rgba(0, 0, 0, 0.08); 
             --card-shadow: 0 4px 20px -2px rgba(150, 160, 180, 0.3), 0 0 2px rgba(150, 160, 180, 0.1);
             --card-shadow-pressed: inset 0 2px 8px rgba(150, 160, 180, 0.4);
             --color-tune-bg: #E8DEF8;
             --color-tune-text: #1D192B;
             --color-tune-border: rgba(232, 222, 248, 0.5);
-            --color-tune-charge: rgba(103, 80, 164, 0.22);
+            --color-tune-wave: rgba(103, 80, 164, 0.25);
             --color-tune-accent: #6750A4;
             --color-good: #146C2E; 
             --color-ok:   #00639B; 
@@ -84,13 +84,13 @@
             --sys-surface: #1E2128; 
             --sys-on-surface: #F3F4F6;
             --sys-on-surface-sub: #9CA3AF;
-            --sys-outline: rgba(255, 255, 255, 0.08);
+            --sys-outline: rgba(255, 255, 255, 0.1);
             --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
             --card-shadow-pressed: inset 0 2px 10px rgba(0, 0, 0, 0.8);
             --color-tune-bg: #4A4458; 
             --color-tune-text: #E8DEF8;
             --color-tune-border: rgba(74, 68, 88, 0.5);
-            --color-tune-charge: rgba(208, 188, 255, 0.25);
+            --color-tune-wave: rgba(208, 188, 255, 0.28);
             --color-tune-accent: #D0BCFF;
             --color-good: #6DD58C;
             --color-ok:   #78D1FF;
@@ -175,7 +175,18 @@
         #liveness-subtext { font-size: 0.9rem; color: var(--sys-on-surface-sub); line-height: 1.5; margin-top: 0.5rem; position: relative; z-index: 1; } 
         #liveness-subtext:empty { display: none; margin-top: 0; }
 
-        .card-profile { grid-column: span 1; padding: 0; background: transparent !important; border: none !important; box-shadow: none !important; display: flex; align-items: center; justify-content: center; } 
+        /* プロフィールカード（吹き出しの基準位置） */
+        .card-profile { 
+            grid-column: span 1; 
+            padding: 0; 
+            background: transparent !important; 
+            border: none !important; 
+            box-shadow: none !important; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            position: relative; 
+        } 
         .profile-img { width: 100%; height: 100%; aspect-ratio: 1/1; border-radius: 50%; object-fit: cover; box-shadow: var(--card-shadow); transition: filter 0.5s; } 
         body.dark-mode .profile-img { filter: invert(1) grayscale(1); }
         
@@ -249,9 +260,12 @@
         }
 
         /* ==================================================================
-           Tune Button & Long-Press Charge UI
+           Tune Button, Wave Charge & Popover Speech Bubble
            ================================================================== */
-        .card-tune-container { grid-column: span 4; }
+        .card-tune-container { 
+            grid-column: span 4; 
+            position: relative; 
+        }
         
         .card-tune { 
             background-color: var(--color-tune-bg) !important; 
@@ -268,34 +282,168 @@
             -webkit-touch-callout: none;
         }
         
-        .tune-charge-bar {
+        /* 下から波のように溜まるアニメーション */
+        .tune-wave-wrap {
             position: absolute;
-            top: 0; left: 0; bottom: 0;
-            width: 0%;
-            background: var(--color-tune-charge);
+            inset: 0;
+            overflow: hidden;
+            border-radius: var(--shape-card);
             pointer-events: none;
             z-index: 0;
-            transition: width 0.1s linear;
         }
-        .card-tune.is-charging .tune-charge-bar {
-            width: 100%;
-            transition: width 0.8s cubic-bezier(0.2, 0, 0.4, 1);
+        .tune-wave {
+            position: absolute;
+            left: 50%;
+            top: 108%;
+            width: 920px;
+            height: 920px;
+            margin-left: -460px;
+            background: var(--color-tune-wave);
+            border-radius: 43%;
+            animation: tuneWaveSpin 2.8s linear infinite;
+            transition: top 0.2s ease-out;
+        }
+        .tune-wave.tune-wave-back {
+            border-radius: 39%;
+            opacity: 0.65;
+            animation: tuneWaveSpin 4.2s linear infinite reverse;
+        }
+        .card-tune.is-charging .tune-wave {
+            top: -18%;
+            transition: top 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        @keyframes tuneWaveSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         .card-tune.disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(1); pointer-events: none; }
+        
+        /* ホバー時の「更新の合図を送る」吹き出し */
         .card-tune::after { 
             content: attr(data-tooltip); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(8px); 
             background: var(--sys-on-surface); color: var(--sys-bg); padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; 
-            font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 30; margin-bottom: 8px; 
+            font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 30; margin-bottom: 12px; 
         } 
         .card-tune:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); } 
-        
+        .card-tune-container.is-popover-open .card-tune::after { opacity: 0 !important; }
+
+        /* 長押しでTuneの上に出現する吹き出し型入力ボックス */
+        .tune-popover {
+            position: absolute;
+            bottom: calc(100% + 14px);
+            left: 50%;
+            transform: translateX(-50%) translateY(10px) scale(0.95);
+            width: min(92vw, 380px);
+            background: var(--sys-surface);
+            color: var(--sys-on-surface);
+            border: 1.5px solid var(--color-tune-accent);
+            border-radius: 16px;
+            padding: 8px 10px 8px 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 50;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s cubic-bezier(0.2, 0, 0, 1), transform 0.22s cubic-bezier(0.2, 0, 0, 1);
+        }
+        .tune-popover.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+        /* 吹き出しの下向きしっぽ */
+        .tune-popover::before {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 9px 9px 0 9px;
+            border-style: solid;
+            border-color: var(--color-tune-accent) transparent transparent transparent;
+        }
+        .tune-popover::after {
+            content: '';
+            position: absolute;
+            bottom: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 8px 8px 0 8px;
+            border-style: solid;
+            border-color: var(--sys-surface) transparent transparent transparent;
+        }
+        .tune-popover-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--sys-on-surface);
+            font-family: var(--font-family-base);
+            font-size: 0.95rem;
+            font-weight: 500;
+            outline: none;
+            min-width: 0;
+        }
+        .tune-popover-input::placeholder {
+            color: var(--sys-on-surface-sub);
+            opacity: 0.85;
+        }
+        .tune-popover-close {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(128, 128, 128, 0.15);
+            color: var(--sys-on-surface-sub);
+            font-size: 1.1rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .tune-popover-close:hover {
+            background: rgba(128, 128, 128, 0.28);
+            color: var(--sys-on-surface);
+        }
+
+        /* 顔からしゃべる吹き出し（PC表示時） */
         .tune-bubble { 
-            position: absolute; top: 5%; right: -15%; background: var(--sys-on-surface); color: var(--sys-bg); padding: 8px 20px; 
-            border-radius: 9999px; border-bottom-left-radius: 4px; font-weight: 700; font-size: 0.9rem; pointer-events: none; 
-            z-index: 100; box-shadow: var(--card-shadow); opacity: 0; animation: bubblePop 2.5s cubic-bezier(0.2, 0, 0, 1) forwards; 
+            position: absolute; 
+            top: 14%; 
+            left: 82%; 
+            background: var(--sys-surface); 
+            color: var(--sys-on-surface); 
+            border: 1px solid var(--sys-outline);
+            padding: 8px 16px; 
+            border-radius: 18px; 
+            border-bottom-left-radius: 4px; 
+            font-weight: 700; 
+            font-size: 0.9rem; 
+            white-space: nowrap;
+            pointer-events: none; 
+            z-index: 100; 
+            box-shadow: var(--card-shadow); 
+            opacity: 0; 
+            transform-origin: bottom left;
+            animation: bubblePop 2.5s cubic-bezier(0.2, 0, 0, 1) forwards; 
         } 
-        @keyframes bubblePop { 0% { opacity: 0; transform: scale(0.8) translate(-10px, 10px); } 15% { opacity: 1; transform: scale(1) translate(0, 0); } 100% { opacity: 0; transform: scale(0.9) translate(0, -10px); } }
+        .tune-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: -7px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 6px 8px 6px 0;
+            border-color: transparent var(--sys-surface) transparent transparent;
+        }
+        @keyframes bubblePop { 0% { opacity: 0; transform: scale(0.75) translate(-6px, 6px); } 15% { opacity: 1; transform: scale(1) translate(0, 0); } 85% { opacity: 1; transform: scale(1) translate(0, 0); } 100% { opacity: 0; transform: scale(0.9) translate(0, -8px); } }
         
         .tune-toast { 
             position: fixed; bottom: 40px; left: 50%; background: var(--sys-on-surface); color: var(--sys-bg); padding: 12px 24px; 
@@ -310,7 +458,7 @@
         .tune-label { font-weight: 600; font-size: 0.85rem; letter-spacing: 0.05em; opacity: 0.8; position: relative; z-index: 1; }
 
         /* ==================================================================
-           Modals (Help & Custom Tune Message)
+           Help Modal UI
            ================================================================== */
         .help-trigger-container { grid-column: span 4; text-align: center; margin-top: 0.5rem; margin-bottom: 0; }
         .help-trigger { display: inline-block; padding: 0.5rem 1rem; font-size: 0.8125rem; font-weight: 500; color: var(--sys-on-surface-sub); cursor: pointer; text-decoration: underline; opacity: 0.8; } 
@@ -327,48 +475,6 @@
         .step-num { background: var(--sys-on-surface); color: var(--sys-bg); width: 24px; height: 24px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 0.8rem; font-weight: 800; } 
         .step-img { width: auto; max-width: 100%; height: auto; max-height: 250px; border-radius: 12px; margin-top: 1rem; border: 1px solid var(--sys-outline); display: block; margin-left: auto; margin-right: auto; } 
         .modal-note { font-size: 0.8125rem; color: var(--sys-on-surface-sub); background: var(--sys-bg); padding: 1rem; border-radius: 12px; font-weight: 400; border: 1px solid var(--sys-outline); }
-
-        /* Custom Tune Message Form */
-        .tune-modal-desc { font-size: 0.875rem; color: var(--sys-on-surface-sub); text-align: center; margin-bottom: 1.25rem; line-height: 1.5; }
-        .tune-input-group { position: relative; margin-bottom: 1.25rem; }
-        .tune-input {
-            width: 100%;
-            padding: 0.9rem 1rem;
-            font-size: 1rem;
-            font-family: var(--font-family-base);
-            color: var(--sys-on-surface);
-            background: var(--sys-bg);
-            border: 1.5px solid var(--sys-outline);
-            border-radius: 12px;
-            outline: none;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-        .tune-input:focus {
-            border-color: var(--color-tune-accent);
-            box-shadow: 0 0 0 3px var(--color-tune-charge);
-        }
-        .tune-char-count {
-            text-align: right;
-            font-size: 0.75rem;
-            color: var(--sys-on-surface-sub);
-            margin-top: 0.4rem;
-        }
-        .tune-submit-btn {
-            width: 100%;
-            padding: 0.9rem;
-            font-size: 1rem;
-            font-weight: 700;
-            font-family: var(--font-family-base);
-            color: var(--color-tune-text);
-            background-color: var(--color-tune-bg);
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: transform 0.15s ease, opacity 0.2s ease;
-        }
-        .tune-submit-btn:hover { opacity: 0.9; }
-        .tune-submit-btn:active { transform: scale(0.98); }
-        .tune-submit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
         .marquee-wrapper { position: fixed; top: 25%; left: -10vw; width: 120vw; transform: rotate(-5deg); z-index: 1000; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
         .marquee-mask { width: 100%; overflow: hidden; background: #ffee00; box-shadow: 0 8px 24px rgba(0,0,0,0.6); transform-origin: left center; transform: scaleX(0); transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1); }
@@ -436,7 +542,10 @@
         body.god-mode-active .modal-overlay { background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(12px); }
         body.god-mode-active .modal-content { background: rgba(28, 28, 30, 0.95) !important; color: #fff !important; box-shadow: 0 0 50px rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.2); }
         body.god-mode-active .modal-note { background: rgba(255, 255, 255, 0.1); color: #ccc; border: none; }
-        body.god-mode-active .tune-input { background: rgba(255, 255, 255, 0.1); color: #fff; border-color: rgba(255, 255, 255, 0.25); }
+        body.god-mode-active .tune-popover { background: rgba(28, 28, 30, 0.92); color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+        body.god-mode-active .tune-popover::before { border-color: rgba(255, 255, 255, 0.6) transparent transparent transparent; }
+        body.god-mode-active .tune-popover::after { border-color: rgba(28, 28, 30, 0.92) transparent transparent transparent; }
+        body.god-mode-active .tune-popover-input { color: #fff; }
 
         #vj-canvas-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none; opacity: 0; transition: opacity 1.5s ease-in-out; }
         #vj-canvas-container.active { opacity: 1; }
@@ -493,20 +602,6 @@
                 <img src="guide_allow.webp" alt="Allow Notification" class="step-img" width="321" height="244" loading="lazy">
             </div>
             <div class="modal-note">✅ 一度接続できれば、その後は広告ブロックを有効に戻してもBeaconは届きます。</div>
-        </div>
-    </div>
-
-    <!-- Custom Tune Message Modal -->
-    <div id="tune-message-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-close" id="btn-close-tune-modal">×</div>
-            <div class="modal-title">📡 メッセージを送信</div>
-            <div class="tune-modal-desc">村瀨亮介の端末へダイレクトにプッシュ通知を送ります。</div>
-            <div class="tune-input-group">
-                <input type="text" id="tune-custom-input" class="tune-input" maxlength="100" placeholder="例：生きてる？ / 見てるよ！">
-                <div class="tune-char-count"><span id="tune-char-num">0</span> / 100</div>
-            </div>
-            <button type="button" id="btn-send-custom-tune" class="tune-submit-btn" disabled>送信する 👋</button>
         </div>
     </div>
 
@@ -581,10 +676,19 @@
             </div>
         </div>
         
-        <div class="card card-tune card-tune-container" id="btn-tune" data-tooltip="クリックで合図 / 長押しでメッセージ">
-            <div class="tune-charge-bar" id="tune-charge-bar"></div>
-            <span class="tune-icon" id="tune-icon">👋</span>
-            <span class="tune-label" id="tune-text">Tune</span>
+        <div class="card-tune-container" id="tune-container">
+            <div class="tune-popover" id="tune-popover">
+                <input type="text" id="tune-custom-input" class="tune-popover-input" maxlength="100" placeholder="任意のTuneを入力…">
+                <button type="button" id="btn-close-tune-popover" class="tune-popover-close" aria-label="閉じる">×</button>
+            </div>
+            <div class="card card-tune" id="btn-tune" data-tooltip="更新の合図を送る">
+                <div class="tune-wave-wrap">
+                    <div class="tune-wave"></div>
+                    <div class="tune-wave tune-wave-back"></div>
+                </div>
+                <span class="tune-icon" id="tune-icon">👋</span>
+                <span class="tune-label" id="tune-text">Tune</span>
+            </div>
         </div>
         
         <div class="help-trigger-container"><span class="help-trigger" id="btn-open-modal">⚠️ Beaconが届かない場合はこちら</span></div>
@@ -605,7 +709,7 @@
         class TextScramble {
             constructor(el) { 
                 this.el = el; 
-                this.chars = '!<>-_\\\\/[]{}—=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'; 
+                this.chars = '!<>-_\\/[]{}—=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'; 
                 this.update = this.update.bind(this); 
             }
             setText(newText) {
@@ -745,7 +849,6 @@
                 this.godMeterAngle = 180;
                 this.meterLoop = this.animateMeter.bind(this);
                 
-                // Long press states
                 this.tuneHoldTimer = null;
                 this.isLongPressTriggered = false;
 
@@ -764,12 +867,12 @@
                     flights: document.getElementById('flights'), cond: document.getElementById('condition'), sndVal: document.getElementById('sound_value'), 
                     sndLbl: document.getElementById('sound_label'), loc: document.getElementById('location'), batVal: document.getElementById('battery_val'), 
                     batIcon: document.getElementById('battery_icon'), cardSpeed: document.getElementById('card-speed'), speedVal: document.getElementById('walking_speed'), 
-                    speedUnit: document.getElementById('speed_unit'), bubble: document.getElementById('spirit-bubble'), btnTune: document.getElementById('btn-tune'),
+                    speedUnit: document.getElementById('speed_unit'), bubble: document.getElementById('spirit-bubble'), 
+                    tuneContainer: document.getElementById('tune-container'), btnTune: document.getElementById('btn-tune'),
                     tuneText: document.getElementById('tune-text'), btnOpenModal: document.getElementById('btn-open-modal'), btnCloseModal: document.getElementById('btn-close-modal'), 
                     modal: document.getElementById('help-modal'), marqueeTape: document.getElementById('marquee-tape'),
-                    tuneModal: document.getElementById('tune-message-modal'), btnCloseTuneModal: document.getElementById('btn-close-tune-modal'),
-                    tuneInput: document.getElementById('tune-custom-input'), tuneCharNum: document.getElementById('tune-char-num'),
-                    btnSendCustomTune: document.getElementById('btn-send-custom-tune')
+                    tunePopover: document.getElementById('tune-popover'), tuneInput: document.getElementById('tune-custom-input'),
+                    btnCloseTunePopover: document.getElementById('btn-close-tune-popover')
                 };
             }
             
@@ -803,24 +906,35 @@
                         this.isLongPressTriggered = false;
                         return;
                     }
+                    if (this.els.tunePopover.classList.contains('open')) {
+                        const msg = this.els.tuneInput.value.trim();
+                        this.closeTunePopover();
+                        this.sendTune(msg || null);
+                        return;
+                    }
                     this.sendTune();
                 });
 
-                // Custom Tune Modal Events
-                this.els.btnCloseTuneModal.addEventListener('click', () => this.closeTuneModal());
-                this.els.tuneModal.addEventListener('click', (e) => { if (e.target === this.els.tuneModal) this.closeTuneModal(); });
-                this.els.tuneInput.addEventListener('input', () => {
-                    const val = this.els.tuneInput.value;
-                    this.els.tuneCharNum.textContent = val.length;
-                    this.els.btnSendCustomTune.disabled = val.trim().length === 0;
+                // Popover Events
+                this.els.btnCloseTunePopover.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.closeTunePopover();
                 });
                 this.els.tuneInput.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' && !e.isComposing && this.els.tuneInput.value.trim().length > 0) {
+                    if (e.key === 'Enter' && !e.isComposing) {
                         e.preventDefault();
-                        this.submitCustomTune();
+                        const msg = this.els.tuneInput.value.trim();
+                        this.closeTunePopover();
+                        this.sendTune(msg || null);
+                    } else if (e.key === 'Escape') {
+                        this.closeTunePopover();
                     }
                 });
-                this.els.btnSendCustomTune.addEventListener('click', () => this.submitCustomTune());
+                document.addEventListener('click', (e) => {
+                    if (this.els.tunePopover.classList.contains('open') && !this.els.tuneContainer.contains(e.target)) {
+                        this.closeTunePopover();
+                    }
+                });
 
                 // Help Modal & Tape Events
                 this.els.btnOpenModal.addEventListener('click', () => this.openModal());
@@ -832,7 +946,7 @@
             }
 
             startTuneHold() {
-                if (this.els.btnTune.classList.contains('disabled')) return;
+                if (this.els.btnTune.classList.contains('disabled') || this.els.tunePopover.classList.contains('open')) return;
                 this.isLongPressTriggered = false;
                 this.els.btnTune.classList.add('is-charging');
                 clearTimeout(this.tuneHoldTimer);
@@ -840,7 +954,7 @@
                     this.isLongPressTriggered = true;
                     this.els.btnTune.classList.remove('is-charging');
                     if (navigator.vibrate) navigator.vibrate(50);
-                    this.openTuneModal();
+                    this.openTunePopover();
                 }, 800);
             }
 
@@ -849,27 +963,16 @@
                 this.els.btnTune.classList.remove('is-charging');
             }
 
-            openTuneModal() {
+            openTunePopover() {
                 this.els.tuneInput.value = '';
-                this.els.tuneCharNum.textContent = '0';
-                this.els.btnSendCustomTune.disabled = true;
-                this.els.tuneModal.style.display = 'flex';
-                setTimeout(() => {
-                    this.els.tuneModal.classList.add('open');
-                    this.els.tuneInput.focus();
-                }, 10);
+                this.els.tuneContainer.classList.add('is-popover-open');
+                this.els.tunePopover.classList.add('open');
+                setTimeout(() => this.els.tuneInput.focus(), 50);
             }
 
-            closeTuneModal() {
-                this.els.tuneModal.classList.remove('open');
-                setTimeout(() => { this.els.tuneModal.style.display = 'none'; }, 300);
-            }
-
-            submitCustomTune() {
-                const msg = this.els.tuneInput.value.trim();
-                if (!msg) return;
-                this.closeTuneModal();
-                this.sendTune(msg);
+            closeTunePopover() {
+                this.els.tuneContainer.classList.remove('is-popover-open');
+                this.els.tunePopover.classList.remove('open');
             }
             
             safeParseInt(val) { return (!val || val === "") ? 0 : parseInt(val, 10); }
@@ -1050,14 +1153,14 @@
                 setTimeout(() => { this.els.btnTune.classList.remove('disabled'); this.els.tuneText.textContent = 'Tune'; localStorage.removeItem('lastTuneTime'); }, t); 
             }
             
-            showTuneReaction(isCustom = false) {
-                const msgs = isCustom 
-                    ? ['💬メッセージ送信！', '📡届きました！', '✉️Thanks!'] 
-                    : ['👋Tune!', '📡送信！', '👍Thanks!', '💫届きました！'];
-                const msg = msgs[Math.floor(Math.random()*msgs.length)];
+            showTuneReaction(customMessage = null) {
                 if (window.innerWidth <= 768) { 
+                    const msgs = customMessage ? [`💬 ${customMessage}`] : ['👋Tune!', '📡送信！', '👍Thanks!', '💫届きました！'];
+                    const msg = msgs[Math.floor(Math.random()*msgs.length)];
                     const t = document.createElement('div'); t.className = 'tune-toast'; t.innerHTML = `<span>${msg}</span>`; this.els.body.appendChild(t); setTimeout(() => t.remove(), 3000); 
                 } else { 
+                    const msgs = customMessage ? [customMessage] : ['👋Tune!', '📡送信！', '👍Thanks!', '💫届きました！'];
+                    const msg = msgs[Math.floor(Math.random()*msgs.length)];
                     const b = document.createElement('div'); b.className = 'tune-bubble'; b.textContent = msg; document.getElementById('profile-card').appendChild(b); setTimeout(() => b.remove(), 2500); 
                 }
             }
@@ -1065,7 +1168,7 @@
             sendTune(customMessage = null) {
                 if (this.els.btnTune.classList.contains('disabled')) return;
                 this.els.btnTune.classList.add('is-waving'); setTimeout(() => { this.els.btnTune.classList.remove('is-waving'); }, 3000);
-                this.showTuneReaction(Boolean(customMessage)); this.els.tuneText.textContent = 'Tuning...'; this.els.btnTune.classList.add('disabled'); 
+                this.showTuneReaction(customMessage); this.els.tuneText.textContent = 'Tuning...'; this.els.btnTune.classList.add('disabled'); 
                 
                 const title = customMessage ? 'Tune%20Message' : 'Tune';
                 const tags = customMessage ? 'speech_balloon,zap' : 'zap';
@@ -1099,6 +1202,7 @@
             
             document.addEventListener('keydown', (e) => {
                 if (dashboard.isGodMode) return; 
+                if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
                 const key = e.key.toLowerCase();
                 
                 if (key === konamiCode[konamiIndex]) {
