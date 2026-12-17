@@ -626,12 +626,18 @@
             color: var(--sys-on-surface);
             margin-bottom: 0.35rem;
         }
-        .maintenance-quote ul {
-            margin: 0.35rem 0 0.5rem;
-            padding-left: 1.2rem;
+        .maintenance-quote .maintenance-quote-en {
+            font-style: italic;
+            font-size: 0.8rem;
+            line-height: 1.55;
+            margin: 0.35rem 0 0.55rem;
+            opacity: 0.9;
         }
-        .maintenance-quote li {
-            margin-bottom: 0.3rem;
+        .maintenance-quote .maintenance-quote-ja {
+            color: var(--sys-on-surface);
+            font-size: 0.84rem;
+            line-height: 1.65;
+            margin: 0 0 0.5rem;
         }
         .maintenance-quote-source {
             margin-top: 0.5rem;
@@ -729,7 +735,8 @@
         body.god-mode-active .modal-content { background: rgba(28, 28, 30, 0.95) !important; color: #fff !important; box-shadow: 0 0 50px rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.2); }
         body.god-mode-active .modal-note { background: rgba(255, 255, 255, 0.1); color: #ccc; border: none; }
         body.god-mode-active .maintenance-quote { background: rgba(255, 255, 255, 0.08); border-left-color: rgba(255, 255, 255, 0.45); color: #d1d5db; }
-        body.god-mode-active .maintenance-quote-title { color: #fff; }
+        body.god-mode-active .maintenance-quote-title,
+        body.god-mode-active .maintenance-quote .maintenance-quote-ja { color: #fff; }
         body.god-mode-active .tune-popover { background: rgba(28, 28, 30, 0.92); color: #fff; border-color: rgba(255, 255, 255, 0.6); }
         body.god-mode-active .tune-popover::before { border-color: rgba(255, 255, 255, 0.6) transparent transparent transparent; }
         body.god-mode-active .tune-popover::after { border-color: rgba(28, 28, 30, 0.92) transparent transparent transparent; }
@@ -803,18 +810,15 @@
                 <p>これまで、このボタンから通知を届けるために外部の無料サービス（ntfy.sh）を使っていましたが、<strong>2026年12月16日にサービス側の仕様が変わり、他のWebサイトから直接送られる通知が一律で止められました。</strong></p>
                 <p>このサイトや閲覧している端末の不具合ではありません。</p>
                 <blockquote class="maintenance-quote">
-                    <div class="maintenance-quote-title">公式発表（2026年12月16日）の要旨</div>
-                    <ul>
-                        <li>2026年9月以降に29件の悪用報告があり、うち17件が12月1日〜16日に集中していた。</li>
-                        <li>乗っ取られたサイトや詐欺サイトが、盗んだクレジットカード番号・パスワード・2FAコードを被害者のブラウザから送りつける用途に使われていた。</li>
-                        <li>不正なサイトは全体の約4%だった一方、外部サイト経由のメッセージ数の約59%を占めており、インフラ提供元からサービス自体を停止される恐れがあった。</li>
-                    </ul>
+                    <div class="maintenance-quote-title">公式発表（2026年12月16日）より抜粋</div>
+                    <p class="maintenance-quote-en" lang="en">"I looked at a sample of the traffic from other websites: only about 4% of the websites were fraudulent, but they made up about 59% of the messages published that way. Blocking them one by one doesn't work anymore, and unless I act, my providers (AWS and DigitalOcean) could shut down ntfy.sh entirely."</p>
+                    <p class="maintenance-quote-ja">訳：他のWebサイトからのトラフィックをサンプリングして確認したところ、不正なサイトは全体の約4%にすぎませんでしたが、そうした経路で送られたメッセージ数の約59%を占めていました。1つずつブロックしていく方法はもう通用せず、対処しなければ利用先の提供元（AWSとDigitalOcean）によってntfy.sh自体が完全に停止される恐れがありました。</p>
                     <div class="maintenance-quote-source">出典: <a href="https://blog.ntfy.sh/2026/12/16/abuse-cross-site-publishing/" target="_blank" rel="noopener noreferrer">Abuse on ntfy.sh: No more publishing from other websites（ntfy公式ブログ）</a></div>
                 </blockquote>
                 <p>現在は、外部サービスに頼らない自分専用の仕組みで通知を受け取れるよう、改修の準備を進めています。再開までしばらくお待ちください。</p>
             </div>
             <div class="modal-note">💡 急ぎのご用件や安否確認は、<a href="mailto:tune@muraseryosuke.info">tune@muraseryosuke.info</a>、<a href="https://twitter.com/vl_lvoO" target="_blank" rel="noopener noreferrer">X</a>、または <a href="https://dosei.muraseryosuke.info/" target="_blank" rel="noopener noreferrer">動静</a> からご連絡ください。</div>
-            <div class="maintenance-sorry">ごめんね！</div>
+            <div class="maintenance-sorry">ごめんね！！</div>
         </div>
     </div>
 
