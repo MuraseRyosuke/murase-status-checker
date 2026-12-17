@@ -100,27 +100,6 @@
             --color-ecg-lost:  rgba(255, 255, 255, 0.2);
         }
 
-        /* ⚡️ Cheat Mode (?bai / b-a-i) Subtle Theme Override */
-        body.bai-mode.light-mode {
-            background-image: 
-                radial-gradient(circle at 12% 18%, rgba(255, 183, 197, 0.32), transparent 45%),
-                radial-gradient(circle at 88% 82%, rgba(253, 224, 71, 0.28), transparent 48%),
-                radial-gradient(circle at 82% 15%, rgba(167, 243, 208, 0.28), transparent 42%);
-            --color-ecg-alive: rgba(236, 72, 153, 0.65);
-            --color-ecg-lost:  rgba(245, 158, 11, 0.55);
-        }
-        body.bai-mode.dark-mode {
-            background-image: 
-                radial-gradient(circle at 15% 20%, rgba(236, 72, 153, 0.14), transparent 48%),
-                radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.14), transparent 50%);
-            --color-ecg-alive: rgba(244, 114, 182, 0.75);
-            --color-ecg-lost:  rgba(251, 191, 36, 0.55);
-        }
-        body.bai-mode .card-tune {
-            background: linear-gradient(135deg, var(--color-tune-bg), rgba(251, 191, 36, 0.28)) !important;
-            border: 1px solid rgba(236, 72, 153, 0.28) !important;
-        }
-
         * { box-sizing: border-box; }
         
         body { 
@@ -459,7 +438,7 @@
             color: var(--sys-on-surface);
         }
 
-        /* 顔からしゃべる吹き出し（PC表示時：左右両対応） */
+        /* 顔からしゃべる吹き出し（PC表示時） */
         .tune-bubble { 
             position: absolute; 
             top: 14%; 
@@ -491,44 +470,14 @@
             border-width: 6px 8px 6px 0;
             border-color: transparent var(--sys-surface) transparent transparent;
         }
-        .tune-bubble.bubble-left {
-            left: auto;
-            right: 82%;
-            border-bottom-left-radius: 18px;
-            border-bottom-right-radius: 4px;
-            transform-origin: bottom right;
-            animation-name: bubblePopLeft;
-        }
-        .tune-bubble.bubble-left::before {
-            left: auto;
-            right: -7px;
-            border-width: 6px 0 6px 8px;
-            border-color: transparent transparent transparent var(--sys-surface);
-        }
-        @keyframes bubblePop { 
-            0% { opacity: 0; transform: scale(0.75) translate(-6px, 6px); } 
-            15% { opacity: 1; transform: scale(1) translate(0, 0); } 
-            85% { opacity: 1; transform: scale(1) translate(0, 0); } 
-            100% { opacity: 0; transform: scale(0.9) translate(0, -8px); } 
-        }
-        @keyframes bubblePopLeft { 
-            0% { opacity: 0; transform: scale(0.75) translate(6px, 6px); } 
-            15% { opacity: 1; transform: scale(1) translate(0, 0); } 
-            85% { opacity: 1; transform: scale(1) translate(0, 0); } 
-            100% { opacity: 0; transform: scale(0.9) translate(0, -8px); } 
-        }
+        @keyframes bubblePop { 0% { opacity: 0; transform: scale(0.75) translate(-6px, 6px); } 15% { opacity: 1; transform: scale(1) translate(0, 0); } 85% { opacity: 1; transform: scale(1) translate(0, 0); } 100% { opacity: 0; transform: scale(0.9) translate(0, -8px); } }
         
         .tune-toast { 
             position: fixed; bottom: 40px; left: 50%; background: var(--sys-on-surface); color: var(--sys-bg); padding: 12px 24px; 
             border-radius: 9999px; font-weight: 700; font-size: 0.9rem; box-shadow: 0 4px 20px rgba(0,0,0,0.3); opacity: 0; 
             z-index: 9999; white-space: nowrap; pointer-events: none; animation: toastSlideUp 3s cubic-bezier(0.2, 0, 0, 1) forwards; 
         } 
-        @keyframes toastSlideUp { 
-            0% { opacity: 0; transform: translateX(calc(-50% + var(--toast-x, 0px))) translateY(30px); } 
-            10% { opacity: 1; transform: translateX(calc(-50% + var(--toast-x, 0px))) translateY(0); } 
-            85% { opacity: 1; transform: translateX(calc(-50% + var(--toast-x, 0px))) translateY(0); } 
-            100% { opacity: 0; transform: translateX(calc(-50% + var(--toast-x, 0px))) translateY(-10px); } 
-        }
+        @keyframes toastSlideUp { 0% { opacity: 0; transform: translateX(-50%) translateY(30px); } 10% { opacity: 1; transform: translateX(-50%) translateY(0); } 85% { opacity: 1; transform: translateX(-50%) translateY(0); } 100% { opacity: 0; transform: translateX(-50%) translateY(-10px); } }
         
         .tune-icon { font-size: 2rem; display: inline-block; transform-origin: 70% 70%; line-height: 1; position: relative; z-index: 1; } 
         @keyframes wave-hand { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(15deg); } 75% { transform: rotate(-10deg); } }
@@ -782,21 +731,15 @@
             thresholdHours: 13, 
             links: { twitter: 'https://twitter.com/vl_lvoO', dosei: 'https://dosei.muraseryosuke.info/' },
             ntfyTopic: 'murase_status_tune',
-            tuneCooldownMs: 30 * 60 * 1000,
-            baiTrackId: '4oiJ7VynczppKs3oRObXSG'
+            tuneCooldownMs: 30 * 60 * 1000
         };
-
-        const IS_BAI_MODE = new URLSearchParams(window.location.search).has('bai');
-        if (IS_BAI_MODE) {
-            document.body.classList.add('bai-mode');
-        }
 
         const MY_3D_MODEL_URL = "https://cdn.jsdelivr.net/gh/MuraseRyosuke/Murase-Ryosuke-3D-Model@main/models/statue_bust/15k_standard/murase_statue_bust_15k_standard.glb";
 
         class TextScramble {
             constructor(el) { 
                 this.el = el; 
-                this.chars = '!<>-_\\/[]{}—=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'; 
+                this.chars = '!<>-_\\\\/[]{}—=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'; 
                 this.update = this.update.bind(this); 
             }
             setText(newText) {
@@ -884,39 +827,17 @@
         }
 
         class SpotifyController {
-            constructor(isBaiMode = false) {
-                this.isBaiMode = isBaiMode;
+            constructor() {
                 this.embedController = null; this.isReady = false; this.currentTrackId = null;
                 this.wrapper = document.getElementById('spotify-player-wrapper'); 
                 this.noSignal = document.getElementById('spotify-no-signal');
             }
             init(IFrameAPI) {
                 const element = document.getElementById('embed-iframe');
-                const initialTrack = this.isBaiMode ? AppConfig.baiTrackId : '7xWKGIFGLxBJAyGSus7BOJ';
-                const options = { width: '100%', height: '100%', uri: `spotify:track:${initialTrack}` };
-                IFrameAPI.createController(element, options, (EmbedController) => { 
-                    this.embedController = EmbedController; 
-                    this.isReady = true; 
-                    if (this.isBaiMode) {
-                        this.wrapper.classList.remove('hidden');
-                        this.noSignal.classList.remove('visible');
-                        this.currentTrackId = AppConfig.baiTrackId;
-                    }
-                });
-            }
-            setBaiMode(enabled) {
-                this.isBaiMode = enabled;
-                if (enabled && this.isReady) {
-                    this.wrapper.classList.remove('hidden');
-                    this.noSignal.classList.remove('visible');
-                    if (this.currentTrackId !== AppConfig.baiTrackId) {
-                        this.embedController.loadUri(`spotify:track:${AppConfig.baiTrackId}`);
-                        this.currentTrackId = AppConfig.baiTrackId;
-                    }
-                }
+                const options = { width: '100%', height: '100%', uri: 'spotify:track:7xWKGIFGLxBJAyGSus7BOJ' };
+                IFrameAPI.createController(element, options, (EmbedController) => { this.embedController = EmbedController; this.isReady = true; });
             }
             getTrackIdByBpm(currentBpm) {
-                if (this.isBaiMode) return AppConfig.baiTrackId;
                 if (!currentBpm || currentBpm <= 0) currentBpm = 60;
                 if (typeof bpmTracks === 'undefined') return null;
                 const availableBpms = Object.keys(bpmTracks).filter(bpm => bpmTracks[bpm] && bpmTracks[bpm].trim() !== "").map(Number);
@@ -933,7 +854,7 @@
             }
             updatePlayer(bpm, isAlive) {
                 if (!this.isReady) return;
-                if (!isAlive && !this.isBaiMode) {
+                if (!isAlive) {
                     this.wrapper.classList.add('hidden'); this.noSignal.classList.add('visible');
                     this.embedController.loadUri(''); this.currentTrackId = null; return;
                 }
@@ -946,13 +867,11 @@
         }
 
         class HealthDashboard {
-            constructor(ecgEngine, spotifyController, isBaiMode = false) {
+            constructor(ecgEngine, spotifyController) {
                 this.ecgEngine = ecgEngine; 
                 this.spotifyController = spotifyController;
-                this.isBaiMode = isBaiMode;
                 this.speedUnitIdx = 0; 
                 this.globalSpeedKmh = 0; 
-                this.lastHr = 60;
                 this.isGodMode = false;
                 
                 this.meterTargetSpeed = 0;
@@ -961,14 +880,11 @@
                 this.meterLoop = this.animateMeter.bind(this);
                 
                 this.tuneHoldTimer = null;
-                this.tuneCooldownTimer = null;
-                this.baiLabelTimer = null;
                 this.isLongPressTriggered = false;
 
                 this.els = this.getElements(); 
                 this.initScramblers(); 
                 this.bindEvents();
-                
                 requestAnimationFrame(this.meterLoop);
             }
             
@@ -1060,7 +976,7 @@
             }
 
             startTuneHold() {
-                if ((!this.isBaiMode && this.els.btnTune.classList.contains('disabled')) || this.els.tunePopover.classList.contains('open')) return;
+                if (this.els.btnTune.classList.contains('disabled') || this.els.tunePopover.classList.contains('open')) return;
                 this.isLongPressTriggered = false;
                 this.els.btnTune.classList.add('is-charging');
                 clearTimeout(this.tuneHoldTimer);
@@ -1087,28 +1003,6 @@
             closeTunePopover() {
                 this.els.tuneContainer.classList.remove('is-popover-open');
                 this.els.tunePopover.classList.remove('open');
-            }
-
-            activateBaiMode() {
-                if (this.isBaiMode) return;
-                this.isBaiMode = true;
-                this.els.body.classList.add('bai-mode');
-                this.spotifyController.setBaiMode(true);
-
-                // クールダウン中であれば即解除
-                clearTimeout(this.tuneCooldownTimer);
-                localStorage.removeItem('lastTuneTime');
-                this.els.btnTune.classList.remove('disabled');
-                this.els.tuneText.textContent = 'Tune';
-
-                // 警告テープ（黄色の帯）を隠す
-                this.els.marqueeTape.classList.remove('apply-anim');
-                if (!this.isGodMode) {
-                    this.els.msg.style.opacity = '1';
-                }
-
-                // 応答なし状態でもSpotifyを固定曲に切り替え
-                this.spotifyController.updatePlayer(this.lastHr, true);
             }
             
             safeParseInt(val) { return (!val || val === "") ? 0 : parseInt(val, 10); }
@@ -1213,29 +1107,17 @@
                     const last = new Date(d.last_updated); const alive = (new Date() - last) / 36e5 <= AppConfig.thresholdHours; 
                     
                     if (alive) { 
-                        this.els.body.classList.remove('dark-mode');
-                        this.els.body.classList.add('light-mode');
-                        this.setTextData('msg', '村瀨亮介は生きています。'); this.els.msg.style.opacity = '1'; this.els.sub.textContent = ''; 
+                        this.els.body.className = 'light-mode'; this.setTextData('msg', '村瀨亮介は生きています。'); this.els.msg.style.opacity = '1'; this.els.sub.textContent = ''; 
                         this.els.marqueeTape.classList.remove('apply-anim'); this.els.marqueeTape.classList.remove('hidden-by-user'); 
                     } else { 
-                        this.els.body.classList.remove('light-mode');
-                        this.els.body.classList.add('dark-mode');
-                        this.setTextData('msg', '村瀨亮介からの応答がありません。'); 
+                        this.els.body.className = 'dark-mode'; this.setTextData('msg', '村瀨亮介からの応答がありません。'); 
                         this.els.sub.innerHTML = `安否確認は <a href="${AppConfig.links.twitter}" target="_blank">X</a> または <a href="${AppConfig.links.dosei}" target="_blank">動静</a> へ`; 
-                        
-                        if (this.isBaiMode) {
-                            this.els.marqueeTape.classList.remove('apply-anim');
-                            this.els.msg.style.opacity = '1';
-                        } else {
-                            if (!this.isTapeScrambled) { this.tapeScramblers.forEach(sc => { sc.el.textContent = ''; sc.setText('村瀨亮介からの応答がありません。 ⚠'); }); this.isTapeScrambled = true; }
-                            if (!this.els.marqueeTape.classList.contains('hidden-by-user')) { this.els.marqueeTape.classList.add('apply-anim'); this.els.msg.style.opacity = '0.4'; } 
-                            else { this.els.msg.style.opacity = '1'; }
-                        }
+                        if (!this.isTapeScrambled) { this.tapeScramblers.forEach(sc => { sc.el.textContent = ''; sc.setText('村瀨亮介からの応答がありません。 ⚠'); }); this.isTapeScrambled = true; }
+                        if (!this.els.marqueeTape.classList.contains('hidden-by-user')) { this.els.marqueeTape.classList.add('apply-anim'); this.els.msg.style.opacity = '0.4'; } 
+                        else { this.els.msg.style.opacity = '1'; }
                     } 
                     
-                    const hr = this.safeParseInt(d.health.heart_rate);
-                    this.lastHr = hr || 60;
-                    this.ecgEngine.setStatus(hr, alive); this.setTextData('hr', hr || '---'); 
+                    const hr = this.safeParseInt(d.health.heart_rate); this.ecgEngine.setStatus(hr, alive); this.setTextData('hr', hr || '---'); 
                     this.els.hrSub.textContent = this.getRelativeTime(last); this.els.rHr.textContent = this.safeParseInt(d.health.resting_heart_rate) || '--'; 
                     this.spotifyController.updatePlayer(hr, alive);
                     
@@ -1292,117 +1174,46 @@
             closeModal() { this.els.modal.classList.remove('open'); setTimeout(() => this.els.modal.style.display = 'none', 300); }
             
             checkCooldown() { 
-                if (this.isBaiMode) return;
                 const last = localStorage.getItem('lastTuneTime'); 
                 if (last && Date.now() - parseInt(last,10) < AppConfig.tuneCooldownMs) { this.disableTuneBtn(AppConfig.tuneCooldownMs - (Date.now() - parseInt(last,10))); } 
             }
             
             disableTuneBtn(t) { 
-                if (this.isBaiMode) return;
                 this.els.tuneText.textContent = 'Stay Tuned!'; this.els.btnTune.classList.add('disabled'); localStorage.setItem('lastTuneTime', Date.now()); 
-                clearTimeout(this.tuneCooldownTimer);
-                this.tuneCooldownTimer = setTimeout(() => { this.els.btnTune.classList.remove('disabled'); this.els.tuneText.textContent = 'Tune'; localStorage.removeItem('lastTuneTime'); }, t); 
+                setTimeout(() => { this.els.btnTune.classList.remove('disabled'); this.els.tuneText.textContent = 'Tune'; localStorage.removeItem('lastTuneTime'); }, t); 
             }
             
             showTuneReaction() {
                 const msgs = ['👋Tune!', '📡送信！', '👍Thanks!', '💫届きました！'];
-                const msg = msgs[Math.floor(Math.random() * msgs.length)];
+                const msg = msgs[Math.floor(Math.random()*msgs.length)];
                 if (window.innerWidth <= 768) { 
-                    const t = document.createElement('div');
-                    t.className = 'tune-toast';
-                    if (this.isBaiMode) {
-                        const offsetX = Math.round((Math.random() - 0.5) * 120);
-                        const offsetY = Math.round(Math.random() * 52);
-                        t.style.setProperty('--toast-x', `${offsetX}px`);
-                        t.style.bottom = `${40 + offsetY}px`;
-                    }
-                    t.innerHTML = `<span>${msg}</span>`;
-                    this.els.body.appendChild(t);
-                    setTimeout(() => t.remove(), 3000); 
+                    const t = document.createElement('div'); t.className = 'tune-toast'; t.innerHTML = `<span>${msg}</span>`; this.els.body.appendChild(t); setTimeout(() => t.remove(), 3000); 
                 } else { 
-                    const card = document.getElementById('profile-card');
-                    const b = document.createElement('div');
-                    b.className = 'tune-bubble';
-                    b.textContent = msg;
-                    if (this.isBaiMode) {
-                        const rect = card.getBoundingClientRect();
-                        const goLeft = Math.random() < 0.5;
-                        const topPct = 4 + Math.random() * 62;
-                        b.style.top = `${topPct}%`;
-                        if (goLeft && rect.left >= 100) {
-                            b.classList.add('bubble-left');
-                            const maxExtra = Math.max(0, Math.min(rect.left - 130, 80));
-                            b.style.right = `calc(${72 + Math.random() * 14}% + ${Math.round(Math.random() * maxExtra)}px)`;
-                        } else if (goLeft) {
-                            b.classList.add('bubble-left');
-                            b.style.left = `${Math.round(-rect.left + 8 + Math.random() * 24)}px`;
-                            b.style.right = 'auto';
-                        } else {
-                            b.style.left = `${72 + Math.random() * 58}%`;
-                        }
-                    }
-                    card.appendChild(b);
-                    setTimeout(() => b.remove(), 2500); 
+                    const b = document.createElement('div'); b.className = 'tune-bubble'; b.textContent = msg; document.getElementById('profile-card').appendChild(b); setTimeout(() => b.remove(), 2500); 
                 }
             }
             
             sendTune(customMessage = null) {
-                if (!this.isBaiMode && this.els.btnTune.classList.contains('disabled')) return;
-                const msgText = (typeof customMessage === 'string' && customMessage.trim().length > 0) ? customMessage.trim() : null;
-
-                this.els.btnTune.classList.add('is-waving');
-                setTimeout(() => { this.els.btnTune.classList.remove('is-waving'); }, 3000);
-                this.showTuneReaction(); 
+                if (this.els.btnTune.classList.contains('disabled')) return;
+                this.els.btnTune.classList.add('is-waving'); setTimeout(() => { this.els.btnTune.classList.remove('is-waving'); }, 3000);
+                this.showTuneReaction(); this.els.tuneText.textContent = 'Tuning...'; this.els.btnTune.classList.add('disabled'); 
                 
-                if (!this.isBaiMode) {
-                    this.els.tuneText.textContent = 'Tuning...'; 
-                    this.els.btnTune.classList.add('disabled'); 
-                }
-                
-                const title = encodeURIComponent(msgText ? 'Tune Message' : 'Tune');
-                const tags = msgText ? 'speech_balloon,zap' : 'zap';
-                const payload = msgText || 'Tune受信';
-                const url = `https://ntfy.sh/${AppConfig.ntfyTopic}?title=${title}&priority=3&tags=${tags}`;
+                const title = customMessage ? 'Tune%20Message' : 'Tune';
+                const tags = customMessage ? 'speech_balloon,zap' : 'zap';
+                const payload = customMessage || 'Tune受信';
 
-                fetch(url, { 
-                    method: 'POST', 
-                    body: payload,
-                    cache: 'no-store'
-                })
-                .then(async (r) => { 
-                    if (!r.ok) {
-                        const errBody = await r.text().catch(() => '');
-                        const err = new Error(`HTTP ${r.status}${errBody ? ': ' + errBody : ''}`);
-                        err.status = r.status;
-                        throw err;
-                    }
-                    if (!this.isBaiMode) {
-                        this.disableTuneBtn(AppConfig.tuneCooldownMs); 
-                    }
-                })
-                .catch((err) => { 
-                    console.error('[Tune] ntfy送信エラー:', err);
-                    const errLabel = (err && err.status === 429) ? '送信制限中(429)' : 'エラー';
-                    this.els.tuneText.textContent = errLabel;
-                    if (this.isBaiMode) {
-                        clearTimeout(this.baiLabelTimer);
-                        this.baiLabelTimer = setTimeout(() => { this.els.tuneText.textContent = 'Tune'; }, 2000);
-                        return;
-                    }
-                    setTimeout(() => { 
-                        this.els.btnTune.classList.remove('disabled'); 
-                        this.els.tuneText.textContent = 'Tune'; 
-                    }, 3000); 
-                });
+                fetch(`https://ntfy.sh/${AppConfig.ntfyTopic}?title=${title}&priority=default&tags=${tags}`, { method:'POST', body: payload })
+                .then(r => { if(r.ok){ this.disableTuneBtn(AppConfig.tuneCooldownMs); } else throw new Error(); })
+                .catch(() => { this.els.tuneText.textContent = 'エラー'; setTimeout(() => { this.els.btnTune.classList.remove('disabled'); this.els.tuneText.textContent = 'Tune'; }, 3000); });
             }
         }
 
-        let spotifyControllerInstance = new SpotifyController(IS_BAI_MODE);
+        let spotifyControllerInstance = new SpotifyController();
         window.onSpotifyIframeApiReady = (IFrameAPI) => { spotifyControllerInstance.init(IFrameAPI); };
 
         document.addEventListener('DOMContentLoaded', () => {
             const ecgEngine = new ECGMonitor('ecg-canvas');
-            const dashboard = new HealthDashboard(ecgEngine, spotifyControllerInstance, IS_BAI_MODE);
+            const dashboard = new HealthDashboard(ecgEngine, spotifyControllerInstance);
             ecgEngine.start(); dashboard.updateStatus(); dashboard.checkCooldown();
 
             const heartValueContainer = document.querySelector('.heart-value-container');
@@ -1414,88 +1225,30 @@
             });
 
             const konamiCode = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
-            const baiCode = ['b', 'a', 'i'];
-            const keyIcons = { 'arrowup': '⬆️', 'arrowdown': '⬇️', 'arrowleft': '⬅️', 'arrowright': '➡️', 'b': '🅱️', 'a': '🅰️', 'i': 'ℹ️' };
-            let konamiIndex = 0;
-            let baiIndex = 0;
-            let activeSeq = null;
-            let displayHideTimer = null;
-            const displayEl = document.getElementById('konami-display');
-
-            const showKeyIcon = (key, reset) => {
-                clearTimeout(displayHideTimer);
-                if (reset) displayEl.innerHTML = '';
-                displayEl.style.opacity = '1';
-                const icon = document.createElement('div');
-                icon.className = 'konami-icon';
-                icon.textContent = keyIcons[key] || key.toUpperCase();
-                displayEl.appendChild(icon);
-            };
-
-            const hideKeyDisplay = (delay = 0) => {
-                clearTimeout(displayHideTimer);
-                displayHideTimer = setTimeout(() => {
-                    displayEl.style.opacity = '0';
-                    displayHideTimer = setTimeout(() => { displayEl.innerHTML = ''; }, 500);
-                }, delay);
-            };
+            const konamiIcons = { 'arrowup': '⬆️', 'arrowdown': '⬇️', 'arrowleft': '⬅️', 'arrowright': '➡️', 'b': '🅱️', 'a': '🅰️' };
+            let konamiIndex = 0; const displayEl = document.getElementById('konami-display');
             
             document.addEventListener('keydown', (e) => {
-                if (dashboard.isGodMode) return;
-                if (e.ctrlKey || e.metaKey || e.altKey) return;
-                if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+                if (dashboard.isGodMode) return; 
+                if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
                 const key = e.key.toLowerCase();
-
-                const prevKonami = konamiIndex;
-                const prevBai = baiIndex;
                 
                 if (key === konamiCode[konamiIndex]) {
-                    konamiIndex++;
-                } else {
-                    konamiIndex = (key === konamiCode[0]) ? 1 : 0;
-                }
-
-                if (!dashboard.isBaiMode) {
-                    if (key === baiCode[baiIndex]) {
-                        baiIndex++;
-                    } else {
-                        baiIndex = (key === baiCode[0]) ? 1 : 0;
+                    if (konamiIndex === 0) { displayEl.innerHTML = ''; displayEl.style.opacity = '1'; }
+                    const icon = document.createElement('div'); icon.className = 'konami-icon'; icon.textContent = konamiIcons[key] || key.toUpperCase();
+                    displayEl.appendChild(icon); konamiIndex++;
+                    
+                    if (konamiIndex === konamiCode.length) {
+                        dashboard.activateGodMode(); setTimeout(() => { displayEl.style.opacity = '0'; }, 1000); konamiIndex = 0;
                     }
                 } else {
-                    baiIndex = 0;
-                }
-
-                if (konamiIndex === konamiCode.length) {
-                    showKeyIcon(key, false);
-                    dashboard.activateGodMode();
-                    hideKeyDisplay(1000);
+                    if (konamiIndex > 0) { displayEl.style.opacity = '0'; setTimeout(() => { displayEl.innerHTML = ''; }, 500); }
                     konamiIndex = 0;
-                    baiIndex = 0;
-                    activeSeq = null;
-                    return;
-                }
-
-                if (!dashboard.isBaiMode && baiIndex === baiCode.length) {
-                    showKeyIcon(key, activeSeq !== 'bai');
-                    dashboard.activateBaiMode();
-                    hideKeyDisplay(1000);
-                    konamiIndex = 0;
-                    baiIndex = 0;
-                    activeSeq = null;
-                    return;
-                }
-
-                if (konamiIndex > 0) {
-                    const shouldReset = (activeSeq !== 'konami') || (konamiIndex === 1 && prevKonami !== 0);
-                    activeSeq = 'konami';
-                    showKeyIcon(key, shouldReset);
-                } else if (baiIndex > 0) {
-                    const shouldReset = (activeSeq !== 'bai') || (baiIndex === 1 && prevBai !== 0);
-                    activeSeq = 'bai';
-                    showKeyIcon(key, shouldReset);
-                } else if (activeSeq !== null) {
-                    activeSeq = null;
-                    hideKeyDisplay(0);
+                    if (key === konamiCode[0]) {
+                        displayEl.innerHTML = ''; displayEl.style.opacity = '1';
+                        const icon = document.createElement('div'); icon.className = 'konami-icon'; icon.textContent = konamiIcons[key];
+                        displayEl.appendChild(icon); konamiIndex = 1;
+                    }
                 }
             });
         });
@@ -1714,7 +1467,7 @@ rrrrrrrrrrrrrrrrrrz>>>>;;:<<<~~~<::<:<<<@MMMHM@@H@HHx==?=?=?====?=====l=llllllll
 rrrrrtrrrrrrrrrrrOx_~<;;<`  ` -~_____<~_MMH@HHHMgH@@@Hx=?==?=?=======l=llllllltt
 rrrrrrrrrrrrrrrrrrOI_(+!      `      `  HHHMH@M@HH@@HHgmz==========l=llllllllllt
 rrrrrrrrrrtrrrrrrrrrCJ!      `  ``      HH@HMHHHMMHHH@@@R=========l===lllllltttl
-rrrrrrrrrrrrrrrrrrrrz!      .  .        HHH@@MHHHH@@HHHHHk========lllllllllttttt
+rrrrrrrrrrrrrrrrrrrrz!      .   .       HHH@@MHHHH@@HHHHHk========lllllllllttttt
 rrrrrrrrrrrrrrtrrrrr:         _-        ###HH##HHMMMHM@@HNz=====lllllllllttttttt
 rrrrrrtrrrrrrrrrrrrv -. _`._` .-.- -`   ##N#MHNM#M###MMH@HR===l=lllllllltttttttt
 rrrrrrrrrrrrrrrrrrr: .__._~.~_~.._~~..__MHMM#M#NMNM#N###MHKllllll=llllllttttttrr
