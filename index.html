@@ -606,10 +606,45 @@
         .step-title { font-weight: 700; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5em; font-size: 1rem; } 
         .step-num { background: var(--sys-on-surface); color: var(--sys-bg); width: 24px; height: 24px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 0.8rem; font-weight: 800; } 
         .step-img { width: auto; max-width: 100%; height: auto; max-height: 250px; border-radius: 12px; margin-top: 1rem; border: 1px solid var(--sys-outline); display: block; margin-left: auto; margin-right: auto; } 
-        .modal-note { font-size: 0.8125rem; color: var(--sys-on-surface-sub); background: var(--sys-bg); padding: 1rem; border-radius: 12px; font-weight: 400; border: 1px solid var(--sys-outline); }
+        .modal-note { font-size: 0.8125rem; color: var(--sys-on-surface-sub); background: var(--sys-bg); padding: 1rem; border-radius: 12px; font-weight: 400; border: 1px solid var(--sys-outline); line-height: 1.65; }
+        .modal-note a { overflow-wrap: anywhere; }
         .maintenance-desc { font-size: 0.9375rem; line-height: 1.75; margin-bottom: 1.25rem; }
         .maintenance-desc p { margin: 0 0 0.85rem; }
         .maintenance-desc p:last-child { margin-bottom: 0; }
+        .maintenance-quote {
+            margin: 0.9rem 0 1rem;
+            padding: 0.85rem 1rem;
+            background: var(--sys-bg);
+            border-left: 3px solid var(--sys-on-surface-sub);
+            border-radius: 0 10px 10px 0;
+            font-size: 0.84rem;
+            line-height: 1.65;
+            color: var(--sys-on-surface-sub);
+        }
+        .maintenance-quote-title {
+            font-weight: 700;
+            color: var(--sys-on-surface);
+            margin-bottom: 0.35rem;
+        }
+        .maintenance-quote ul {
+            margin: 0.35rem 0 0.5rem;
+            padding-left: 1.2rem;
+        }
+        .maintenance-quote li {
+            margin-bottom: 0.3rem;
+        }
+        .maintenance-quote-source {
+            margin-top: 0.5rem;
+            font-size: 0.78rem;
+            overflow-wrap: anywhere;
+        }
+        .maintenance-sorry {
+            margin-top: 1.25rem;
+            text-align: center;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+        }
 
         .marquee-wrapper { position: fixed; top: 25%; left: -10vw; width: 120vw; transform: rotate(-5deg); z-index: 1000; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
         .marquee-mask { width: 100%; overflow: hidden; background: #ffee00; box-shadow: 0 8px 24px rgba(0,0,0,0.6); transform-origin: left center; transform: scaleX(0); transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1); }
@@ -621,6 +656,22 @@
 
         #konami-display { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 999999; opacity: 0; transition: opacity 0.5s ease-out; pointer-events: none; }
         .konami-icon { width: 44px; height: 44px; background: rgba(0, 0, 0, 0.8); border: 2px solid rgba(255,255,255,0.6); border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; color: #fff; font-weight: 900; box-shadow: 0 8px 24px rgba(0,0,0,0.8); animation: popIn 0.2s cubic-bezier(0.2, 0, 0, 1.5); }
+        /* B・A・I キー表示をOS差のない統一デザインにする */
+        .konami-letter-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: #e03c31;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 1.15rem;
+            font-weight: 900;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            letter-spacing: 0;
+        }
         @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 
         #puchun-wrap { pointer-events: none; }
@@ -677,6 +728,8 @@
         body.god-mode-active .modal-overlay { background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(12px); }
         body.god-mode-active .modal-content { background: rgba(28, 28, 30, 0.95) !important; color: #fff !important; box-shadow: 0 0 50px rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.2); }
         body.god-mode-active .modal-note { background: rgba(255, 255, 255, 0.1); color: #ccc; border: none; }
+        body.god-mode-active .maintenance-quote { background: rgba(255, 255, 255, 0.08); border-left-color: rgba(255, 255, 255, 0.45); color: #d1d5db; }
+        body.god-mode-active .maintenance-quote-title { color: #fff; }
         body.god-mode-active .tune-popover { background: rgba(28, 28, 30, 0.92); color: #fff; border-color: rgba(255, 255, 255, 0.6); }
         body.god-mode-active .tune-popover::before { border-color: rgba(255, 255, 255, 0.6) transparent transparent transparent; }
         body.god-mode-active .tune-popover::after { border-color: rgba(28, 28, 30, 0.92) transparent transparent transparent; }
@@ -748,10 +801,20 @@
             <div class="modal-title">🚧 Tuneは現在工事中です</div>
             <div class="maintenance-desc">
                 <p>これまで、このボタンから通知を届けるために外部の無料サービス（ntfy.sh）を使っていましたが、<strong>2026年12月16日にサービス側の仕様が変わり、他のWebサイトから直接送られる通知が一律で止められました。</strong></p>
-                <p>詐欺サイトなどによる悪用が増えたことへの対策であり、このサイトや閲覧者の端末の不具合ではありません。</p>
+                <p>このサイトや閲覧している端末の不具合ではありません。</p>
+                <blockquote class="maintenance-quote">
+                    <div class="maintenance-quote-title">公式発表（2026年12月16日）の要旨</div>
+                    <ul>
+                        <li>2026年9月以降に29件の悪用報告があり、うち17件が12月1日〜16日に集中していた。</li>
+                        <li>乗っ取られたサイトや詐欺サイトが、盗んだクレジットカード番号・パスワード・2FAコードを被害者のブラウザから送りつける用途に使われていた。</li>
+                        <li>不正なサイトは全体の約4%だった一方、外部サイト経由のメッセージ数の約59%を占めており、インフラ提供元からサービス自体を停止される恐れがあった。</li>
+                    </ul>
+                    <div class="maintenance-quote-source">出典: <a href="https://blog.ntfy.sh/2026/12/16/abuse-cross-site-publishing/" target="_blank" rel="noopener noreferrer">Abuse on ntfy.sh: No more publishing from other websites（ntfy公式ブログ）</a></div>
+                </blockquote>
                 <p>現在は、外部サービスに頼らない自分専用の仕組みで通知を受け取れるよう、改修の準備を進めています。再開までしばらくお待ちください。</p>
             </div>
-            <div class="modal-note">💡 急ぎのご用件や安否確認は、<a href="https://twitter.com/vl_lvoO" target="_blank" rel="noopener noreferrer">X</a> または <a href="https://dosei.muraseryosuke.info/" target="_blank" rel="noopener noreferrer">動静</a> からご連絡ください。</div>
+            <div class="modal-note">💡 急ぎのご用件や安否確認は、<a href="mailto:tune@muraseryosuke.info">tune@muraseryosuke.info</a>、<a href="https://twitter.com/vl_lvoO" target="_blank" rel="noopener noreferrer">X</a>、または <a href="https://dosei.muraseryosuke.info/" target="_blank" rel="noopener noreferrer">動静</a> からご連絡ください。</div>
+            <div class="maintenance-sorry">ごめんね！</div>
         </div>
     </div>
 
@@ -957,27 +1020,30 @@
         class SpotifyController {
             constructor(isBaiMode = false) {
                 this.isBaiMode = isBaiMode;
+                this.isGodMode = false;
                 this.embedController = null; this.isReady = false; this.currentTrackId = null;
                 this.wrapper = document.getElementById('spotify-player-wrapper'); 
                 this.noSignal = document.getElementById('spotify-no-signal');
             }
             init(IFrameAPI) {
                 const element = document.getElementById('embed-iframe');
-                const initialTrack = this.isBaiMode ? AppConfig.baiTrackId : '7xWKGIFGLxBJAyGSus7BOJ';
+                const initialTrack = (this.isBaiMode && !this.isGodMode) ? AppConfig.baiTrackId : '7xWKGIFGLxBJAyGSus7BOJ';
                 const options = { width: '100%', height: '100%', uri: `spotify:track:${initialTrack}` };
                 IFrameAPI.createController(element, options, (EmbedController) => { 
                     this.embedController = EmbedController; 
                     this.isReady = true; 
-                    if (this.isBaiMode) {
+                    this.currentTrackId = initialTrack;
+                    if (this.isGodMode) {
+                        this.updatePlayer(4000, true);
+                    } else if (this.isBaiMode) {
                         this.wrapper.classList.remove('hidden');
                         this.noSignal.classList.remove('visible');
-                        this.currentTrackId = AppConfig.baiTrackId;
                     }
                 });
             }
             setBaiMode(enabled) {
                 this.isBaiMode = enabled;
-                if (enabled && this.isReady) {
+                if (enabled && !this.isGodMode && this.isReady) {
                     this.wrapper.classList.remove('hidden');
                     this.noSignal.classList.remove('visible');
                     if (this.currentTrackId !== AppConfig.baiTrackId) {
@@ -986,8 +1052,11 @@
                     }
                 }
             }
+            setGodMode(enabled) {
+                this.isGodMode = enabled;
+            }
             getTrackIdByBpm(currentBpm) {
-                if (this.isBaiMode) return AppConfig.baiTrackId;
+                if (this.isBaiMode && !this.isGodMode) return AppConfig.baiTrackId;
                 if (!currentBpm || currentBpm <= 0) currentBpm = 60;
                 if (typeof bpmTracks === 'undefined') return null;
                 const availableBpms = Object.keys(bpmTracks).filter(bpm => bpmTracks[bpm] && bpmTracks[bpm].trim() !== "").map(Number);
@@ -1004,7 +1073,7 @@
             }
             updatePlayer(bpm, isAlive) {
                 if (!this.isReady) return;
-                if (!isAlive && !this.isBaiMode) {
+                if (!isAlive && !this.isBaiMode && !this.isGodMode) {
                     this.wrapper.classList.add('hidden'); this.noSignal.classList.add('visible');
                     this.embedController.loadUri(''); this.currentTrackId = null; return;
                 }
@@ -1043,6 +1112,10 @@
                 this.bindEvents();
                 
                 requestAnimationFrame(this.meterLoop);
+            }
+
+            get hasInfiniteTune() {
+                return this.isBaiMode || this.isGodMode;
             }
             
             getElements() {
@@ -1175,7 +1248,7 @@
 
             startTuneHold() {
                 if (this.isTuneMaintenance) return;
-                if ((!this.isBaiMode && this.els.btnTune.classList.contains('disabled')) || this.els.tunePopover.classList.contains('open')) return;
+                if ((!this.hasInfiniteTune && this.els.btnTune.classList.contains('disabled')) || this.els.tunePopover.classList.contains('open')) return;
                 this.isLongPressTriggered = false;
                 this.els.btnTune.classList.add('is-charging');
                 clearTimeout(this.tuneHoldTimer);
@@ -1205,6 +1278,14 @@
                 this.els.tunePopover.classList.remove('open');
             }
 
+            clearTuneCooldown() {
+                if (this.isTuneMaintenance) return;
+                clearTimeout(this.tuneCooldownTimer);
+                localStorage.removeItem('lastTuneTime');
+                this.els.btnTune.classList.remove('disabled');
+                this.els.tuneText.textContent = 'Tune';
+            }
+
             activateBaiMode() {
                 if (this.isBaiMode) return;
                 this.isBaiMode = true;
@@ -1212,21 +1293,15 @@
                 this.spotifyController.setBaiMode(true);
 
                 // クールダウン中であれば即解除（工事中表示は維持）
-                if (!this.isTuneMaintenance) {
-                    clearTimeout(this.tuneCooldownTimer);
-                    localStorage.removeItem('lastTuneTime');
-                    this.els.btnTune.classList.remove('disabled');
-                    this.els.tuneText.textContent = 'Tune';
-                }
+                this.clearTuneCooldown();
 
                 // 警告テープ（黄色の帯）を隠す
                 this.els.marqueeTape.classList.remove('apply-anim');
                 if (!this.isGodMode) {
                     this.els.msg.style.opacity = '1';
+                    // 応答なし状態でもSpotifyを固定曲に切り替え
+                    this.spotifyController.updatePlayer(this.lastHr, true);
                 }
-
-                // 応答なし状態でもSpotifyを固定曲に切り替え
-                this.spotifyController.updatePlayer(this.lastHr, true);
             }
             
             safeParseInt(val) { return (!val || val === "") ? 0 : parseInt(val, 10); }
@@ -1280,7 +1355,10 @@
 
             activateGodMode() {
                 if (this.isGodMode) return; 
-                this.isGodMode = true; document.body.classList.add('puchun-active');
+                this.isGodMode = true;
+                this.spotifyController.setGodMode(true);
+                this.clearTuneCooldown();
+                document.body.classList.add('puchun-active');
                 
                 setTimeout(() => {
                     this.els.body.classList.add('god-mode-active');
@@ -1291,6 +1369,7 @@
                     this.els.sub.textContent = 'HEYYEYAAEYAAAEYAEYAA'; this.els.sub.style.display = 'block'; this.els.sub.style.fontWeight = '800'; this.els.msg.style.opacity = '1';
                     
                     this.ecgEngine.setStatus(4000, true); this.setTextData('hr', '4000'); this.els.rHr.textContent = 'MAX'; this.els.hrSub.textContent = '限界突破';
+                    // baiモード経由でもBPM 4000の曲（熊蜂の飛行）へ切り替える
                     this.spotifyController.updatePlayer(4000, true);
                     
                     this.setTextData('steps', '57,250,000'); this.setTextData('cal', '36,268'); this.setTextData('speedVal', 'マッハ11'); this.els.speedUnit.textContent = ''; 
@@ -1327,7 +1406,9 @@
                 try { 
                     const res = await fetch(`https://api.github.com/gists/${AppConfig.gistId}?t=${Date.now()}`); 
                     if (!res.ok) throw new Error(); 
-                    const json = await res.json(); const d = JSON.parse(json.files[AppConfig.gistFileName].content);
+                    const json = await res.json();
+                    if (this.isGodMode) return;
+                    const d = JSON.parse(json.files[AppConfig.gistFileName].content);
                     const last = new Date(d.last_updated); const alive = (new Date() - last) / 36e5 <= AppConfig.thresholdHours; 
                     
                     if (alive) { 
@@ -1413,13 +1494,13 @@
             closeMaintenanceModal() { this.els.maintenanceModal.classList.remove('open'); setTimeout(() => this.els.maintenanceModal.style.display = 'none', 300); }
             
             checkCooldown() { 
-                if (this.isBaiMode || this.isTuneMaintenance) return;
+                if (this.hasInfiniteTune || this.isTuneMaintenance) return;
                 const last = localStorage.getItem('lastTuneTime'); 
                 if (last && Date.now() - parseInt(last,10) < AppConfig.tuneCooldownMs) { this.disableTuneBtn(AppConfig.tuneCooldownMs - (Date.now() - parseInt(last,10))); } 
             }
             
             disableTuneBtn(t) { 
-                if (this.isBaiMode || this.isTuneMaintenance) return;
+                if (this.hasInfiniteTune || this.isTuneMaintenance) return;
                 this.els.tuneText.textContent = 'Stay Tuned!'; this.els.btnTune.classList.add('disabled'); localStorage.setItem('lastTuneTime', Date.now()); 
                 clearTimeout(this.tuneCooldownTimer);
                 this.tuneCooldownTimer = setTimeout(() => { this.els.btnTune.classList.remove('disabled'); this.els.tuneText.textContent = 'Tune'; localStorage.removeItem('lastTuneTime'); }, t); 
@@ -1431,7 +1512,7 @@
                 if (window.innerWidth <= 768) { 
                     const t = document.createElement('div');
                     t.className = 'tune-toast';
-                    if (this.isBaiMode) {
+                    if (this.hasInfiniteTune) {
                         const offsetX = Math.round((Math.random() - 0.5) * 120);
                         const offsetY = Math.round(Math.random() * 52);
                         t.style.setProperty('--toast-x', `${offsetX}px`);
@@ -1445,7 +1526,7 @@
                     const b = document.createElement('div');
                     b.className = 'tune-bubble';
                     b.textContent = msg;
-                    if (this.isBaiMode) {
+                    if (this.hasInfiniteTune) {
                         const rect = card.getBoundingClientRect();
                         const goLeft = Math.random() < 0.5;
                         const topPct = 4 + Math.random() * 62;
@@ -1472,14 +1553,14 @@
                     this.openMaintenanceModal();
                     return;
                 }
-                if (!this.isBaiMode && this.els.btnTune.classList.contains('disabled')) return;
+                if (!this.hasInfiniteTune && this.els.btnTune.classList.contains('disabled')) return;
                 const msgText = (typeof customMessage === 'string' && customMessage.trim().length > 0) ? customMessage.trim() : null;
 
                 this.els.btnTune.classList.add('is-waving');
                 setTimeout(() => { this.els.btnTune.classList.remove('is-waving'); }, 3000);
                 this.showTuneReaction(); 
                 
-                if (!this.isBaiMode) {
+                if (!this.hasInfiniteTune) {
                     this.els.tuneText.textContent = 'Tuning...'; 
                     this.els.btnTune.classList.add('disabled'); 
                 }
@@ -1501,7 +1582,7 @@
                         err.status = r.status;
                         throw err;
                     }
-                    if (!this.isBaiMode) {
+                    if (!this.hasInfiniteTune) {
                         this.disableTuneBtn(AppConfig.tuneCooldownMs); 
                     }
                 })
@@ -1513,7 +1594,7 @@
                             ? '送信拒否(403)'
                             : 'エラー';
                     this.els.tuneText.textContent = errLabel;
-                    if (this.isBaiMode) {
+                    if (this.hasInfiniteTune) {
                         clearTimeout(this.baiLabelTimer);
                         this.baiLabelTimer = setTimeout(() => { this.els.tuneText.textContent = 'Tune'; }, 2000);
                         return;
@@ -1552,7 +1633,8 @@
 
             const konamiCode = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
             const baiCode = ['b', 'a', 'i'];
-            const keyIcons = { 'arrowup': '⬆️', 'arrowdown': '⬇️', 'arrowleft': '⬅️', 'arrowright': '➡️', 'b': '🅱️', 'a': '🅰️', 'i': 'ℹ️' };
+            const keyIcons = { 'arrowup': '⬆️', 'arrowdown': '⬇️', 'arrowleft': '⬅️', 'arrowright': '➡️' };
+            const badgeKeys = new Set(['b', 'a', 'i']);
             let konamiIndex = 0;
             let baiIndex = 0;
             let activeSeq = null;
@@ -1565,7 +1647,14 @@
                 displayEl.style.opacity = '1';
                 const icon = document.createElement('div');
                 icon.className = 'konami-icon';
-                icon.textContent = keyIcons[key] || key.toUpperCase();
+                if (badgeKeys.has(key)) {
+                    const badge = document.createElement('span');
+                    badge.className = 'konami-letter-badge';
+                    badge.textContent = key.toUpperCase();
+                    icon.appendChild(badge);
+                } else {
+                    icon.textContent = keyIcons[key] || key.toUpperCase();
+                }
                 displayEl.appendChild(icon);
             };
 
